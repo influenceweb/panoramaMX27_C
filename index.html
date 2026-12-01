@@ -537,8 +537,7 @@ const DATA = {
       var sid = 'ph-' + s.ab + '-' + (a[2] !== undefined ? a[2] : i);
       return {
         name: a[0], party: a[1] || '—', slotId: sid,
-        cargo: ex[0], handle: ex[1], perfil: DATA.perfiles[sid] || '',
-        isCoord: !!(/coordinador/i.test(ex[0]) && a[1] === 'MORENA')
+        cargo: ex[0], handle: ex[1], perfil: DATA.perfiles[sid] || ''
       };
     });
     var o = {
@@ -838,7 +837,6 @@ const DATA = {
         + '<span>' + esc(sel.ab) + '</span><span>' + esc(dn(a.party)) + '</span></div></div>'
         + '<div style="padding-top:14px;">'
         + '<h3 style="font-size:20px;">' + esc(a.name) + '</h3>'
-        + (a.isCoord ? '<span class="coord">Coordinador/a</span>' : '')
         + '<p style="font-family:var(--serif);font-size:14px;line-height:1.45;margin:8px 0 0;">'
         + esc(a.cargo) + '</p>'
         + (a.perfil ? '<div class="perf">' + esc(a.perfil) + '</div>' : '')
