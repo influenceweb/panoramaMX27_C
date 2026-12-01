@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escenarios electorales MX27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--text:#111111;--gray:#5F5F5F;--rule:#CCCCCC;--accent:#CF3476;--soft:#F6F6F6}
+[data-theme="dark"]{--bg:#0F0F10;--surface:#161618;--text:#F2F2F0;--gray:#A3A3A0;--rule:#2E2E31;--accent:#E8639A;--soft:#1B1B1E}
+html,body{margin:0;padding:0;background:var(--bg);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--text);text-decoration:underline}
+nav::-webkit-scrollbar{display:none}
+#themeBtn:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+#backLink:hover{background:#9E1A56!important;border-color:#9E1A56!important;color:#FFFFFF!important;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var ROWS = [
+["Baja California","2026-11","La Encuesta MX","MORENA-PVEM-PT","Julieta Ramírez",43.3],
+["Baja California","2026-11","La Encuesta MX","PAN","Verónica Rufo",34.9],
+["Baja California","2026-11","La Encuesta MX","MC","Gustavo de Ollos",12.4],
+["Baja California","2026-11","La Encuesta MX","PRI","Adrián Valle Ballesteros",3.9],
+["Baja California","2026-11","La Encuesta MX","NS/NC","NS/NC",5.5],
+["Chihuahua","2026-09","La Encuesta MX","MORENA-PVEM-PT","Cruz Pérez Cuéllar",41.2],
+["Chihuahua","2026-09","La Encuesta MX","PAN-PRI","Marco Antonio Bonilla Mendoza",43.8],
+["Chihuahua","2026-09","La Encuesta MX","MC","Alfredo Lozoya Santillán",8.4],
+["Chihuahua","2026-09","La Encuesta MX","NS/NC","NS/NC",6.6],
+["Chihuahua","2026-10","La Encuesta MX","MORENA-PVEM-PT","Andrea Chávez Treviño",44.2],
+["Chihuahua","2026-10","La Encuesta MX","PAN-PRI","Marco Antonio Bonilla Mendoza",41.6],
+["Chihuahua","2026-10","La Encuesta MX","MC","Alfredo Lozoya Santillán",10.3],
+["Chihuahua","2026-10","La Encuesta MX","NS/NC","NS/NC",3.9],
+["Chihuahua","2026-11","ALTICA","MORENA-PVEM-PT","Cruz Pérez Cuéllar",35.0],
+["Chihuahua","2026-11","ALTICA","PAN","Marco Antonio Bonilla Mendoza",36.0],
+["Chihuahua","2026-11","ALTICA","MC","Alfredo Lozoya Santillán",8.0],
+["Chihuahua","2026-11","ALTICA","PRI","Antonio Meléndez",6.0],
+["Chihuahua","2026-11","ALTICA","NS/NC","NS/NC",3.0],
+["Colima","2026-11","La Encuesta MX","PAN-PRI","Ríult Rivera",39.6],
+["Colima","2026-11","La Encuesta MX","MORENA-PVEM-PT","Rosa María Ballardo",38.8],
+["Colima","2026-11","La Encuesta MX","MC","José Israel González",14.0],
+["Colima","2026-11","La Encuesta MX","NS/NC","NS/NC",7.6],
+["Guerrero","2026-10","El Financiero","MORENA-PVEM","Beatriz Mojica",44.0],
+["Guerrero","2026-10","El Financiero","PT","Félix Salgado Macedonio",39.7],
+["Guerrero","2026-10","El Financiero","PRI","Manuel Añorve",8.6],
+["Guerrero","2026-10","El Financiero","PAN","Eloy Salmerón",6.4],
+["Guerrero","2026-10","El Financiero","MC","Gabriela Bernal",4.9],
+["Guerrero","2026-10","El Financiero","NS/NC","NS/NC",4.2],
+["Guerrero","2026-11","La Encuesta MX","MORENA-PVEM","Beatriz Mojica",55.3],
+["Guerrero","2026-11","La Encuesta MX","PRI","Manuel Añorve",17.8],
+["Guerrero","2026-11","La Encuesta MX","PAN","Eloy Salmerón",10.3],
+["Guerrero","2026-11","La Encuesta MX","MC","Gabriela Bernal",9.5],
+["Guerrero","2026-11","La Encuesta MX","NS/NC","NS/NC",7.1],
+["San Luis Potosí","2026-10","La Encuesta MX","VERDE","Ruth Miriam González",41.5],
+["San Luis Potosí","2026-10","La Encuesta MX","MORENA-PT","Eli César Eduardo Cervantes",32.8],
+["San Luis Potosí","2026-10","La Encuesta MX","PAN-PRI","Enrique Galindo",17.2],
+["San Luis Potosí","2026-10","La Encuesta MX","MC","Marco Antonio Gama",1.5],
+["San Luis Potosí","2026-10","La Encuesta MX","NS/NC","NS/NC",7.0],
+["San Luis Potosí","2026-11","La Encuesta MX","VERDE","Ruth Miriam González",39.7],
+["San Luis Potosí","2026-11","La Encuesta MX","MORENA-PT","Eli César Eduardo Cervantes",31.1],
+["San Luis Potosí","2026-11","La Encuesta MX","PAN-PRI","Enrique Galindo",16.3],
+["San Luis Potosí","2026-11","La Encuesta MX","MC","Marbeli Constanzo",5.1],
+["San Luis Potosí","2026-11","La Encuesta MX","NS/NC","NS/NC",7.8],
+["Sonora","2026-11","La Encuesta MX","MORENA-PVEM-PT","Lorenia Valles",42.1],
+["Sonora","2026-11","La Encuesta MX","PAN-PRI","Antonio Astiazarán",38.0],
+["Sonora","2026-11","La Encuesta MX","MC","Luis Donaldo Colosio",11.1],
+["Sonora","2026-11","La Encuesta MX","NS/NC","NS/NC",7.4]
+];
+
+var LIGHT = {MORENA:"#9E2A4E",PAN:"#123E7C",MC:"#B8610F",VERDE:"#3F7A35",PRI:"#B23A2E",PT:"#5B4A9E",IND:"#5F5F5F",NS:"#9A9A9A"};
+var DARK  = {MORENA:"#D0527A",PAN:"#6C9CE8",MC:"#E8923A",VERDE:"#6FB35E",PRI:"#DD6A5E",PT:"#9B8BE0",IND:"#A3A3A0",NS:"#6E6E72"};
+var MONTH_LABEL = {"2026-09":"SEP","2026-10":"OCT","2026-11":"NOV"};
+var MONTH_FULL = {"2026-09":"septiembre","2026-10":"octubre","2026-11":"noviembre"};
+
+function norm(p){
+  if(p === "NS/NC") return "NS";
+  if(p.indexOf("MORENA") === 0) return "MORENA";
+  if(p.indexOf("VERDE") === 0) return "VERDE";
+  if(p.indexOf("PAN") === 0) return "PAN";
+  if(p.indexOf("PRI") === 0) return "PRI";
+  if(p === "MC") return "MC";
+  if(p === "PT") return "PT";
+  return "IND";
+}
+
+var STATES = (function(){
+  var order = [], byState = {};
+  ROWS.forEach(function(r){
+    var name = r[0];
+    if(!byState[name]){ byState[name] = {name:name, months:[], pollsters:{}, series:{}, order:[]}; order.push(name); }
+    var st = byState[name];
+    if(st.months.indexOf(r[1]) < 0) st.months.push(r[1]);
+    st.pollsters[r[1]] = r[2];
+    var k = norm(r[3]);
+    if(!st.series[k]){ st.series[k] = {key:k, label:r[3], points:{}, names:{}}; st.order.push(k); }
+    st.series[k].points[r[1]] = r[5];
+    st.series[k].names[r[1]] = r[4];
+    st.series[k].label = r[3];
+  });
+  return order.map(function(n){ var s = byState[n]; s.months.sort(); return s; });
+})();
+
+var PTOP = 28, PBOT = 52;
+var S = { idx:0, dark:false, hover:null, vw: window.innerWidth };
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function sty(o){ var out = []; for(var k in o){ var v = o[k]; if(v == null) continue; var kk = k.replace(/[A-Z]/g, function(m){ return "-" + m.toLowerCase(); }); out.push(kk + ":" + v); } return esc(out.join(";")); }
+function fmt(v){ return v.toFixed(1).replace(".", ",") + "%"; }
+
+function compute(){
+  var dark = S.dark;
+  var C = dark ? DARK : LIGHT;
+  var accent = dark ? "#E8639A" : "#CF3476";
+  var ink = dark ? "#F2F2F0" : "#111111";
+  var gray = dark ? "#A3A3A0" : "#5F5F5F";
+  var rule = dark ? "#2E2E31" : "#CCCCCC";
+  var surface = dark ? "#161618" : "#FFFFFF";
+  var vw = S.vw || 1200;
+  var narrow = vw < 820;
+  var tiny = vw < 520;
+  var W = narrow ? 460 : 820;
+  var H = narrow ? 430 : 460;
+  var PL = narrow ? 40 : 52;
+  var PR = narrow ? 68 : 118;
+  var fsAxis = tiny ? "10px" : narrow ? "11px" : "12px";
+  var fsPt = tiny ? "11px" : narrow ? "12px" : "13px";
+  var fsEnd = tiny ? "12px" : narrow ? "13px" : "15px";
+  var gapMin = narrow ? 30 : 34;
+
+  var st = STATES[S.idx] || STATES[0];
+  var months = st.months;
+  var n = months.length;
+  var single = n === 1;
+
+  var keys = st.order.slice();
+  var max = 0;
+  keys.forEach(function(k){ months.forEach(function(m){ var v = st.series[k].points[m]; if(v != null && v > max) max = v; }); });
+  var ymax = Math.max(40, Math.ceil((max + 6) / 10) * 10);
+
+  var x = function(i){ return single ? PL + (W - PL - PR) * 0.42 : PL + (W - PL - PR) * (i / (n - 1)); };
+  var y = function(v){ return PTOP + (H - PTOP - PBOT) * (1 - v / ymax); };
+
+  var grid = [];
+  for(var v = 0; v <= ymax; v += 10){
+    grid.push({v:v, y:y(v), x1:PL - 8, x2:W - PR + (narrow ? 30 : 44), stroke: v === 0 ? rule : (dark ? "#232326" : "#EDEDED"),
+      labelStyle:{position:"absolute", left:((PL - 12) / W * 100) + "%", top:(y(v) / H * 100) + "%", transform:"translate(-100%,-50%)", fontFamily:"Figtree", fontSize:fsAxis, fontWeight:700, letterSpacing:".08em", color:gray, fontVariantNumeric:"tabular-nums", whiteSpace:"nowrap"}});
+  }
+
+  var xticks = months.map(function(m, i){
+    return {x:x(i), y0:PTOP - 6, y1:y(0), label:MONTH_LABEL[m] || m, stroke: dark ? "#232326" : "#EDEDED",
+      labelStyle:{position:"absolute", left:(x(i) / W * 100) + "%", top:((y(0) + 28) / H * 100) + "%", transform:"translate(-50%,-50%)", fontFamily:"Figtree", fontSize:fsPt, fontWeight:700, letterSpacing:".14em", color:gray, whiteSpace:"nowrap"}};
+  });
+
+  var hover = S.hover;
+  var lines = [], dots = [], endLabels = [], ptLabels = [];
+
+  keys.forEach(function(k){
+    var s = st.series[k];
+    var color = C[k];
+    var dim = hover && hover !== k;
+    var op = dim ? 0.18 : 1;
+    var pts = [];
+    months.forEach(function(m, i){
+      var val = s.points[m];
+      if(val == null) return;
+      pts.push([x(i), y(val)]);
+      dots.push({x:x(i), y:y(val), r:(i === n - 1 ? 6 : 4.5) * (narrow ? 1.3 : 1), fill: i === n - 1 ? color : surface, color:color, sw: narrow ? 3 : 2.5, opacity:op});
+      if(i < n - 1) ptLabels.push({col:i, x:x(i), y:y(val) - (narrow ? 18 : 20), text:fmt(val), color:color, opacity:op});
+    });
+    if(pts.length > 1) lines.push({points:pts.map(function(p){ return p[0] + "," + p[1]; }).join(" "), color:color, width:(hover === k ? 4.5 : 3) * (narrow ? 1.25 : 1), dash: k === "NS" ? "5 5" : "0", opacity:op});
+    var last = pts[pts.length - 1];
+    var lv = s.points[months[n - 1]];
+    if(last && lv != null) endLabels.push({x:last[0] + (narrow ? 12 : 15), y:last[1], text:fmt(lv), color:color, opacity:op});
+  });
+
+  endLabels.sort(function(a, b){ return a.y - b.y; });
+  for(var i = 1; i < endLabels.length; i++){
+    if(endLabels[i].y - endLabels[i - 1].y < gapMin) endLabels[i].y = endLabels[i - 1].y + gapMin;
+  }
+  var topB = PTOP + 10, botB = y(0) - 10;
+  var overflow = endLabels.length ? endLabels[endLabels.length - 1].y - botB : 0;
+  if(overflow > 0) endLabels.forEach(function(l){ l.y -= overflow; });
+  endLabels.forEach(function(l, i){ if(l.y < topB) l.y = topB + i * gapMin; });
+
+  for(var c = 0; c < n - 1; c++){
+    var col = ptLabels.filter(function(p){ return p.col === c; }).sort(function(a, b){ return a.y - b.y; });
+    for(var j = col.length - 2; j >= 0; j--){
+      if(col[j + 1].y - col[j].y < gapMin) col[j].y = col[j + 1].y - gapMin;
+    }
+    for(var j2 = 0; j2 < col.length; j2++){
+      if(col[j2].y < PTOP + 10) col[j2].y = PTOP + 10 + j2 * gapMin;
+    }
+  }
+
+  ptLabels.forEach(function(l){
+    var first = l.col === 0;
+    l.labelStyle = {position:"absolute", left:((l.x + (first ? (narrow ? 11 : 13) : 0)) / W * 100) + "%", top:(l.y / H * 100) + "%", transform: first ? "translate(0,-50%)" : "translate(-50%,-50%)", fontFamily:"Figtree", fontSize:fsPt, fontWeight:800, color:l.color, opacity:l.opacity, fontVariantNumeric:"tabular-nums", whiteSpace:"nowrap"};
+  });
+
+  endLabels.forEach(function(l){
+    l.labelStyle = {position:"absolute", left:(l.x / W * 100) + "%", top:(l.y / H * 100) + "%", transform:"translate(0,-50%)", fontFamily:"Figtree", fontSize:fsEnd, fontWeight:800, color:l.color, opacity:l.opacity, fontVariantNumeric:"tabular-nums", whiteSpace:"nowrap"};
+  });
+
+  var lastM = months[n - 1];
+  var prevM = n > 1 ? months[n - 2] : null;
+  var ranking = keys.filter(function(k){ return st.series[k].points[lastM] != null; })
+    .sort(function(a, b){ return st.series[b].points[lastM] - st.series[a].points[lastM]; })
+    .map(function(k, i){
+      var s = st.series[k];
+      var val = s.points[lastM];
+      var pv = prevM != null ? s.points[prevM] : null;
+      var d = (pv != null && !isNaN(pv)) ? val - pv : null;
+      var firstName = s.names[months[0]];
+      var changed = firstName && firstName !== s.names[lastM];
+      var dim = hover && hover !== k;
+      return {
+        key:k,
+        party:s.label,
+        candidate:s.names[lastM],
+        value:fmt(val),
+        note: changed ? "Antes: " + firstName : (pv != null ? MONTH_FULL[prevM] + ": " + String(pv).replace(".", ",") + "%" : "Sin medición previa"),
+        delta: d == null || isNaN(d) ? "" : (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d).toFixed(1).replace(".", ",") + " pts",
+        deltaStyle:{fontFamily:"Figtree", fontSize:"12px", fontWeight:700, letterSpacing:".08em", fontVariantNumeric:"tabular-nums", color: d == null || isNaN(d) ? gray : (d > 0 ? C[k] : gray), whiteSpace:"nowrap"},
+        numStyle:{fontFamily:"Figtree", fontWeight:800, fontSize: i === 0 ? "30px" : "24px", letterSpacing:"-0.02em", fontVariantNumeric:"tabular-nums", color: i === 0 ? accent : ink, lineHeight:1},
+        swatch:{width:"12px", height:"12px", background:C[k], display:"inline-block", flex:"0 0 auto"},
+        rowStyle:{padding:"14px 0", borderBottom:"1px solid " + rule, opacity: dim ? 0.4 : 1, transition:"opacity 160ms cubic-bezier(.2,0,0,1)", cursor:"default"}
+      };
+    });
+
+  var stateTabs = STATES.map(function(s, i){
+    var active = i === S.idx;
+    return {
+      name:s.name, idx:i,
+      style:{fontFamily:"Figtree", fontSize:"13px", fontWeight:700, letterSpacing:".12em", textTransform:"uppercase", color: active ? ink : gray, background:"transparent", border:"none", borderBottom:"3px solid " + (active ? accent : "transparent"), padding:"12px 0 14px", cursor:"pointer", transition:"color 160ms", whiteSpace:"nowrap", flex:"0 0 auto", minHeight:"44px"}
+    };
+  });
+
+  var pollsterList = months.map(function(m){
+    var f = MONTH_FULL[m];
+    return st.pollsters[m] + " / " + f.charAt(0).toUpperCase() + f.slice(1) + " 2026";
+  });
+
+  return {
+    stateTabs:stateTabs, stateName:st.name, ranking:ranking,
+    grid:grid, xticks:xticks, lines:lines, dots:dots, endLabels:endLabels, ptLabels:ptLabels,
+    viewBox:"0 0 " + W + " " + H,
+    layoutStyle:{display:"grid", gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,1.9fr) minmax(260px,1fr)", gap: narrow ? "28px" : "clamp(24px,3vw,44px)", alignItems:"start", paddingTop: narrow ? "24px" : "34px"},
+    navStyle:{display:"flex", flexWrap: narrow ? "nowrap" : "wrap", overflowX: narrow ? "auto" : "visible", gap: narrow ? "0 20px" : "4px 26px", padding:"22px 0 0", borderBottom:"1px solid " + rule, WebkitOverflowScrolling:"touch", scrollbarWidth:"none"},
+    metaLine: months.map(function(m){ return MONTH_LABEL[m]; }).join(" · ") + " 2026",
+    panelTitle:"Corte a " + MONTH_FULL[lastM] + " 2026",
+    pollsters:pollsterList.join(" · "),
+    themeLabel: dark ? "Modo claro" : "Modo oscuro"
+  };
+}
+
+function render(){
+  var v = compute();
+  var h = '';
+  h += '<div style="background:var(--bg); color:var(--text); min-height:100vh; font-family:Figtree, system-ui, sans-serif; transition:background 240ms cubic-bezier(.2,0,0,1)">';
+  h += '<div style="max-width:1240px; margin:0 auto; padding:clamp(28px,5vw,64px) clamp(20px,5vw,56px) 80px">';
+
+  h += '<header style="display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; border-bottom:1px solid var(--rule); padding-bottom:28px">';
+  h += '<div style="max-width:760px">';
+  h += '<div style="font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent)">SECCIÓN 3 · COMPETITIVIDAD DE MORENA</div>';
+  h += '<h1 style="font-family:Figtree, system-ui, sans-serif; font-weight:800; font-size:clamp(34px,5.4vw,60px); line-height:1.05; letter-spacing:-0.02em; margin:14px 0 0">Escenarios electorales MX27</h1>';
+  h += '<p style="font-family:\'Source Serif 4\', Georgia, serif; font-size:clamp(19px,2vw,23px); line-height:1.5; color:var(--gray); max-width:690px; margin:16px 0 0">Evolución mes a mes de la intención de voto por partido en cada entidad con proceso electoral en 2027.</p>';
+  h += '</div>';
+  h += '<button id="themeBtn" style="font-family:Figtree; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text); background:transparent; border:1px solid var(--rule); border-radius:4px; padding:10px 16px; cursor:pointer; white-space:nowrap">' + esc(v.themeLabel) + '</button>';
+  h += '</header>';
+
+  h += '<nav style="' + sty(v.navStyle) + '">';
+  v.stateTabs.forEach(function(t){
+    h += '<button data-tab="' + t.idx + '" style="' + sty(t.style) + '">' + esc(t.name) + '</button>';
+  });
+  h += '</nav>';
+
+  h += '<div style="' + sty(v.layoutStyle) + '">';
+
+  h += '<section style="min-width:0">';
+  h += '<div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap">';
+  h += '<h2 style="font-family:Figtree; font-weight:800; font-size:clamp(26px,3.4vw,38px); line-height:1.08; letter-spacing:-0.02em; margin:0">' + esc(v.stateName) + '</h2>';
+  h += '<div style="font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gray)">' + esc(v.metaLine) + '</div>';
+  h += '</div>';
+
+  h += '<div style="margin-top:20px; border:1px solid var(--rule); background:var(--surface); padding:clamp(14px,2vw,24px)">';
+  h += '<div style="position:relative">';
+  h += '<svg viewBox="' + esc(v.viewBox) + '" width="100%" style="display:block; overflow:visible">';
+  v.grid.forEach(function(g){ h += '<line x1="' + g.x1 + '" y1="' + g.y + '" x2="' + g.x2 + '" y2="' + g.y + '" stroke="' + g.stroke + '" stroke-width="1"></line>'; });
+  v.xticks.forEach(function(t){ h += '<line x1="' + t.x + '" y1="' + t.y0 + '" x2="' + t.x + '" y2="' + t.y1 + '" stroke="' + t.stroke + '" stroke-width="1"></line>'; });
+  v.lines.forEach(function(s){ h += '<polyline points="' + s.points + '" fill="none" stroke="' + s.color + '" stroke-width="' + s.width + '" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + s.dash + '" opacity="' + s.opacity + '"></polyline>'; });
+  v.dots.forEach(function(d){ h += '<circle cx="' + d.x + '" cy="' + d.y + '" r="' + d.r + '" fill="' + d.fill + '" stroke="' + d.color + '" stroke-width="' + d.sw + '" opacity="' + d.opacity + '"></circle>'; });
+  h += '</svg>';
+  v.grid.forEach(function(g){ h += '<div style="' + sty(g.labelStyle) + '">' + g.v + '</div>'; });
+  v.xticks.forEach(function(t){ h += '<div style="' + sty(t.labelStyle) + '">' + esc(t.label) + '</div>'; });
+  v.ptLabels.forEach(function(p){ h += '<div style="' + sty(p.labelStyle) + '">' + esc(p.text) + '</div>'; });
+  v.endLabels.forEach(function(l){ h += '<div style="' + sty(l.labelStyle) + '">' + esc(l.text) + '</div>'; });
+  h += '</div></div>';
+
+  h += '<a id="backLink" href="https://influenceweb.github.io/tracking-electoral-2026/" style="display:inline-flex; align-items:center; gap:10px; margin-top:24px; font-family:Figtree; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#FFFFFF; background:var(--accent); border:1px solid var(--accent); border-radius:4px; padding:13px 22px; text-decoration:none; transition:background 160ms cubic-bezier(.2,0,0,1)"><span style="font-size:14px; line-height:1">←</span>Regresar</a>';
+  h += '</section>';
+
+  h += '<aside style="min-width:0">';
+  h += '<div style="font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gray); padding-bottom:12px; border-bottom:1px solid var(--rule)">' + esc(v.panelTitle) + '</div>';
+  v.ranking.forEach(function(r){
+    h += '<div data-row="' + esc(r.key) + '" style="' + sty(r.rowStyle) + '">';
+    h += '<div style="display:flex; align-items:center; gap:10px">';
+    h += '<span style="' + sty(r.swatch) + '"></span>';
+    h += '<span style="font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gray)">' + esc(r.party) + '</span>';
+    h += '</div>';
+    h += '<div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:7px">';
+    h += '<div style="font-family:Figtree; font-weight:700; font-size:17px; line-height:1.2; letter-spacing:-0.01em; color:var(--text)">' + esc(r.candidate) + '</div>';
+    h += '<div style="' + sty(r.numStyle) + '">' + esc(r.value) + '</div>';
+    h += '</div>';
+    h += '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:4px">';
+    h += '<div style="font-family:\'Source Serif 4\', Georgia, serif; font-size:14px; color:var(--gray)">' + esc(r.note) + '</div>';
+    h += '<div style="' + sty(r.deltaStyle) + '">' + esc(r.delta) + '</div>';
+    h += '</div></div>';
+  });
+  h += '<div style="font-family:\'Source Serif 4\', Georgia, serif; font-size:14px; line-height:1.55; color:var(--gray); margin-top:18px">Fuente: ' + esc(v.pollsters) + '</div>';
+  h += '</aside>';
+
+  h += '</div></div></div>';
+
+  document.getElementById("app").innerHTML = h;
+}
+
+document.addEventListener("click", function(e){
+  var tab = e.target.closest("[data-tab]");
+  if(tab){ S.idx = parseInt(tab.getAttribute("data-tab"), 10); S.hover = null; render(); return; }
+  if(e.target.closest("#themeBtn")){
+    S.dark = !S.dark;
+    document.documentElement.dataset.theme = S.dark ? "dark" : "light";
+    render();
+  }
+});
+document.addEventListener("mouseover", function(e){
+  var row = e.target.closest("[data-row]");
+  var k = row ? row.getAttribute("data-row") : null;
+  if(k !== S.hover){ S.hover = k; render(); }
+});
+window.addEventListener("resize", function(){
+  var narrowBefore = S.vw < 820, tinyBefore = S.vw < 520;
+  S.vw = window.innerWidth;
+  if((S.vw < 820) !== narrowBefore || (S.vw < 520) !== tinyBefore) render(); else render();
+});
+
+document.documentElement.dataset.theme = "light";
+render();
+</script>
+</body>
+</html>
